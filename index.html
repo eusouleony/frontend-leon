@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leon - Gerenciamento</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="index.css">
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- SheetJS (gera .xlsx) -->
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-avatar">L</div>
+      <div>
+        <div class="brand-title">Leon Gerenciamento</div>
+        <div class="brand-sub">Gerencie seus técnicos e seus serviços</div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <button id="nav-servicos" class="nav-btn active">⚙ Serviços</button>
+      <button id="nav-invest" class="nav-btn">📈 Investimentos</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <h1 id="page-title">Leon - Gerenciamento de Serviços</h1>
+      <p id="page-sub">Gerencie seus técnicos e seus serviços</p>
+    </section>
+
+    <!-- CONTROLS -->
+    <section id="controls" class="controls">
+      <div style="display:flex;gap:12px;">
+        <!-- No add-tech: technicians are pre-seeded -->
+      </div>
+    </section>
+
+    <!-- TECHNICIANS GRID (cards) -->
+    <section id="tech-grid" class="grid"></section>
+  </main>
+
+  <!-- ========== MODAL SERVIÇOS ========== -->
+  <div id="modal-serv" class="modal hidden" aria-hidden="true">
+    <div class="overlay" id="overlay-serv"></div>
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title" id="serv-panel-title"></div>
+        <button class="close-btn" id="close-serv">✖</button>
+      </div>
+
+      <div class="panel-body">
+        <div class="panel-actions">
+          <button id="btn-new-service" class="btn primary">+ Novo Serviço</button>
+          <button id="btn-export-xlsx" class="btn success">⬇ Exportar para Excel</button>
+        </div>
+
+        <div class="summary" id="serv-summary">
+          <div class="sum-box">
+            <div class="muted">Total de Serviços</div>
+            <div id="sum-total-value" class="sum-value">R$ 0,00</div>
+          </div>
+          <div class="sum-box">
+            <div class="muted">Total de Comissões</div>
+            <div id="sum-total-comm" class="sum-value comm">R$ 0,00</div>
+          </div>
+          <div class="sum-box">
+            <div class="muted">Quantidade</div>
+            <div id="sum-qty" class="sum-value">0 serviços</div>
+          </div>
+        </div>
+
+        <!-- Add service form (hidden until '+ Novo Serviço') -->
+        <div id="service-form" class="card form-card hidden">
+          <h4>Adicionar Novo Serviço</h4>
+          <div class="form-row">
+            <input id="srv-desc" class="input" placeholder="Descrição do Serviço" />
+          </div>
+          <div class="form-row">
+            <input id="srv-value" class="input small" type="number" placeholder="Valor (R$)" />
+            <input id="srv-date" class="input small" type="date" />
+          </div>
+          <div class="form-row">
+            <div class="percent-options" id="percent-options">
+              <button class="pct-btn" data-p="5">5%</button>
+              <button class="pct-btn active" data-p="10">10%</button>
+              <button class="pct-btn" data-p="20">20%</button>
+            </div>
+            <label class="custom-row"><input type="checkbox" id="srv-custom-check" /> Percentual personalizado</label>
+          </div>
+          <div class="form-row">
+            <input id="srv-custom" class="input small hidden" type="number" placeholder="Percentual (%)" />
+          </div>
+          <div style="display:flex;gap:10px;margin-top:8px;">
+            <button id="save-service" class="btn success">💾 Salvar Serviço</button>
+            <button id="cancel-service" class="btn ghost">Cancelar</button>
+          </div>
+        </div>
+
+        <div id="services-list" class="list-wrap">
+          <!-- items rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== INVESTIMENTOS VIEW (separa na página) ========== -->
+  <div id="invest-wrap" class="hidden">
+    <main class="container">
+      <section class="hero">
+        <h1>Investimentos</h1>
+        <p>Acompanhe os investimentos de cada técnico na empresa</p>
+      </section>
+
+      <div class="controls">
+        <div class="tabs" id="invest-tabs"></div>
+      </div>
+
+      <div class="invest-panel card">
+        <div class="invest-header">
+          <div class="left">
+            <div id="invest-avatar" class="invest-avatar">N</div>
+            <div>
+              <div id="invest-name" class="h3">Naldo</div>
+              <div class="muted">Visão Geral dos Investimentos</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="muted">Total Investido</div>
+            <div id="total-invested" class="total-invest">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <button id="btn-add-invest" class="btn primary">+ Adicionar Investimento</button>
+          <button id="btn-cancel-invest" class="btn ghost" style="margin-left:10px">+ Cancelar</button>
+        </div>
+
+        <!-- add invest form -->
+        <div id="invest-form" class="card form-card hidden" style="margin-top:12px;">
+          <div class="form-row">
+            <input id="inv-value" class="input small" type="number" placeholder="Valor (R$)" />
+            <input id="inv-date" class="input small" type="date" />
+            <input id="inv-desc" class="input" placeholder="Descrição" />
+          </div>
+          <div style="display:flex;gap:10px;margin-top:10px;">
+            <button id="save-invest" class="btn success">💾 Salvar Investimento</button>
+            <button id="cancel-invest" class="btn ghost">Cancelar</button>
+          </div>
+        </div>
+
+        <div id="invest-list" style="margin-top:18px"></div>
+
+        <div class="chart-wrap" style="margin-top:18px;">
+          <h4>Gráfico de Investimentos Mensais</h4>
+          <canvas id="invest-chart" height="200"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script src="index.js"></script>
+</body>
+</html>

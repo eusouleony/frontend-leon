@@ -1,0 +1,128 @@
+:root{
+  --bg-1:#071028;
+  --bg-2:#0e2a5b;
+  --panel:#0f2345;
+  --accent:#2f6fff;
+  --accent-2:#19c37d;
+  --muted:#9aa7c7;
+  --glass: rgba(255,255,255,0.03);
+  --card:#11223f;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(180deg,var(--bg-1) 0%, var(--bg-2) 60%);
+  color:#e9f2ff;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{max-width:1180px;margin:0 auto;padding:24px}
+
+/* Topbar */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 24px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom:1px solid rgba(255,255,255,0.02);
+}
+.brand{display:flex;gap:12px;align-items:center}
+.brand-avatar{
+  width:44px;height:44px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;
+}
+.brand-title{font-weight:700}
+.brand-sub{font-size:13px;color:var(--muted)}
+
+/* nav */
+.main-nav{display:flex;gap:8px}
+.nav-btn{padding:8px 16px;border-radius:22px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-weight:700}
+.nav-btn.active{background:linear-gradient(90deg,var(--accent),#396bf8);color:white;box-shadow:0 6px 18px rgba(47,111,255,0.12)}
+
+/* Hero */
+.hero h1{font-size:28px;margin:8px 0}
+.hero p{color:var(--muted);margin:0}
+
+/* Grid */
+.grid{display:flex;gap:20px;flex-wrap:wrap;padding:26px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,0.5);flex:1 1 calc(33.333% - 20px);min-width:260px;position:relative}
+.card .del{display:none}
+
+/* avatar */
+.avatar-large{width:98px;height:98px;border-radius:50%;background:linear-gradient(180deg,var(--accent),#4d86ff);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:36px;margin:0 auto 14px;position:relative;overflow:hidden}
+.avatar-large img{width:100%;height:100%;object-fit:cover}
+
+/* camera / edit overlay */
+.avatar-overlay{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.22);cursor:pointer;font-size:18px;color:#fff;
+}
+.avatar-edit{
+  position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:8px;background:rgba(0,0,0,0.28);display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+
+/* card content */
+.card h3{text-align:center;margin:8px 0 2px}
+.role{text-align:center;color:var(--muted);font-size:13px}
+.manage{display:block;margin:16px auto 0;padding:12px 22px;border-radius:10px;background:var(--accent);color:white;border:none;cursor:pointer}
+
+/* modal */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:flex-start;justify-content:center;padding:40px;z-index:80}
+.modal.hidden{display:none}
+.modal .overlay{position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(1,6,18,0.86)}
+.panel{position:relative;z-index:81;background:linear-gradient(180deg, #13243f 0%, #0f1f37 100%);width:100%;max-width:1100px;border-radius:12px;padding:18px 20px 30px;color:var(--muted);box-shadow:0 30px 60px rgba(0,0,0,0.85)}
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.panel-header .panel-title{display:flex;align-items:center;gap:12px;font-weight:700;color:#fff}
+.close-btn{background:transparent;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+
+/* panel body */
+.panel-actions{display:flex;gap:12px;margin-bottom:12px}
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.btn.primary{background:var(--accent);color:white}
+.btn.success{background:var(--accent-2);color:white}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.03)}
+
+/* summary */
+.summary{display:flex;gap:18px;padding:16px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));align-items:center;margin-bottom:14px}
+.sum-box{flex:1}
+.muted{color:var(--muted);font-size:13px}
+.sum-value{font-weight:800;font-size:18px;color:#e6f3ff}
+.comm{color:var(--accent-2)}
+
+/* form-card */
+.form-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:10px}
+.form-row{display:flex;gap:12px;margin-bottom:12px;align-items:center}
+.input{flex:1;padding:12px;border-radius:8px;border:none;background:rgba(255,255,255,0.03);color:var(--muted)}
+.input.small{flex:0 0 200px}
+.pct-btn{padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:none;color:var(--muted);cursor:pointer;font-weight:700}
+.pct-btn.active{background:var(--accent);color:white}
+.hidden{display:none}
+
+/* services list */
+.list-wrap{margin-top:10px}
+.service-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:rgba(0,0,0,0.18);margin-bottom:10px}
+.service-item .meta{color:var(--muted);font-size:13px}
+
+/* investments */
+.tabs{display:inline-flex;background:rgba(255,255,255,0.03);padding:8px;border-radius:12px;gap:8px}
+.tab-btn{padding:8px 16px;border-radius:10px;background:transparent;border:none;color:var(--muted);cursor:pointer}
+.tab-btn.active{background:var(--accent);color:white}
+.invest-panel{margin-top:18px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));}
+.invest-header{display:flex;justify-content:space-between;align-items:center}
+.invest-avatar{width:56px;height:56px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;margin-right:12px}
+.h3{font-weight:700;font-size:18px}
+.total-invest{font-weight:900;color:var(--accent-2);font-size:26px}
+
+/* chart */
+.chart-wrap{padding:20px}
+canvas{max-width:100%}
+
+/* responsive */
+@media (max-width:980px){ .card{flex:1 1 calc(50% - 20px)} }
+@media (max-width:640px){
+  .grid{padding:12px}
+  .card{flex:1 1 100%}
+  .form-row{flex-direction:column}
+}
